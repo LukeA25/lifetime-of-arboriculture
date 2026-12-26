@@ -53,7 +53,8 @@ jobs:
 
   e2e:
     needs: frontend
-    runs-on: ubuntu-latest
+    # Playwright 1.56 cannot install Chromium dependencies on Ubuntu 26.04.
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -74,6 +75,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: production
     concurrency: production
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -85,7 +87,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npx --yes wrangler@4 deploy
+      - name: Deploy the browser-tested artifact to Cloudflare Workers
+        run: npx --yes wrangler@4 deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Verify both production hostnames
+        shell: bash
+        run: |
+          set -euo pipefail
+          for host in lifetimeofarboriculture.com www.lifetimeofarboriculture.com; do
+            curl --fail --silent --show-error --retry 4 --max-time 20 "https://$host/" -o "$RUNNER_TEMP/home.html"
+            grep -q 'A Lifetime of Arboriculture' "$RUNNER_TEMP/home.html"
+            grep -q 'not open yet' "$RUNNER_TEMP/home.html"
+          done
