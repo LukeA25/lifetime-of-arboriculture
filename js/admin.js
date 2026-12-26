@@ -1,7 +1,7 @@
 const $ = id => document.getElementById(id);
 const money = cents => (cents/100).toLocaleString('en-US',{style:'currency',currency:'USD'});
-const states = ['Ready','Label ready','Checking','Hand-delivered','Mailed','Contribution','All orders'];
-const names = ['Awaiting fulfillment','Labels to print','Check purchases','Hand-delivered','Mailed','Contributions only','All orders'];
+const states = ['Ready','Label ready','Checking','Hand-delivered','Mailed','Contribution','Needs review','Refunded','All orders'];
+const names = ['Awaiting fulfillment','Labels to print','Check purchases','Hand-delivered','Mailed','Contributions only','Needs review','Refunded','All orders'];
 states.forEach((s,i)=>$('filter').add(new Option(names[i],s)));
 let orders=[], selected=new Set(), visible=[], pending, busy=false;
 const node=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;return e};
@@ -24,13 +24,14 @@ async function api(op,data={}){
   return result;
 }
 async function refresh(){
-  const {orders:list,missing,supply}=await api('orders');
+  const {orders:list,missing,supply,available,mode}=await api('orders');
   orders=list;
   $('supply').value=supply??'';
-  $('remaining').textContent=supply===null?'Set inventory':(supply-sum(list,'books'))+' books available · Edit inventory';
+  $('mode').textContent=mode==='live'?'Live mode':'Test mode';
+  $('remaining').textContent=supply===null?'Set inventory':available+' books available · Edit inventory';
   loggedIn(true);
   $('setup').hidden=!missing.length;
-  $('settings').textContent='Missing in .env — '+missing.join(', ')+'. Restart the server after adding them.';
+  $('settings').textContent='Missing Worker settings — '+missing.join(', ')+'.';
   const ready=orders.filter(o=>o.status==='Ready');
   $('stats').replaceChildren();
   for(const [name,v] of [['Orders to fill',ready.length],['Books to pack',sum(ready,'books')],['Payments',money(sum(orders,'paid'))],['Contributions',money(sum(orders,'contribution'))]]){
@@ -50,7 +51,7 @@ function render(){
   if(!visible.length){
     const empty=node('div','');empty.className='empty';
     empty.append(node('h2',orders.length?'No matching orders':'No orders yet'),
-      node('small',orders.length?'Try another status or search.':'Paid Stripe test orders will appear here.'));
+      node('small',orders.length?'Try another status or search.':'Paid orders will appear here.'));
     $('rows').append(empty);
   }
   for(const o of visible){
@@ -145,8 +146,9 @@ $('quote').onclick=()=>run(async()=>{
   const {quotes}=await api('quote',{ids});
   $('msg').textContent='';
   const rates=Object.fromEntries(quotes.map(q=>[q.id,q.rate]));
-  review('Review test postage',quotes.map(q=>'#'+q.id+'   '+q.service+'   '+money(q.postage)).join('\n')+
-    '\n\nNo charge. Test labels cannot be mailed.','Create test labels · '+money(sum(quotes,'postage')),async()=>{
+  const live=$('mode').textContent==='Live mode';
+  review(live?'Review postage':'Review test postage',quotes.map(q=>'#'+q.id+'   '+q.service+'   '+money(q.postage)).join('\n')+
+    (live?'\n\nThis buys postage.':'\n\nNo charge. Test labels cannot be mailed.'),(live?'Create labels · ':'Create test labels · ')+money(sum(quotes,'postage')),async()=>{
       $('msg').textContent='Preparing labels…';
       await api('buy',{ids,rates});
       $('filter').value='Label ready';await refresh();$('msg').textContent='Labels saved. Download the PDF again anytime.';
