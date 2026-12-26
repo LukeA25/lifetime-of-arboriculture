@@ -46,14 +46,14 @@ python scripts/check_frontend.py
 python scripts/smoke.py
 ```
 
-The browser tests cover the public contents accordion, author navigation, and availability message at phone and desktop widths. Payment and shipping integrations still require separate sandbox testing.
+The E2E job uses Ubuntu 24.04 for compatibility with Playwright 1.56. The browser tests cover the public contents accordion, author navigation, and availability message at phone and desktop widths. Payment and shipping integrations still require separate sandbox testing.
 
 ## Cloudflare deployment
 
-The workflow deploys the tested public artifact to Cloudflare Workers Static Assets. The Worker configuration targets the apex and www domains. Review existing DNS records before connecting either hostname. Preserve mail and verification records.
+GitHub Actions passes the same public artifact from the frontend job to Chromium and Wrangler. Pull requests run checks only. After a successful release the workflow checks both HTTPS homepages for the book title and closed ordering notice. A failed post-deploy check requires manual review and does not roll back the release. The Worker configuration targets the apex and www domains. Review existing DNS records before connecting either hostname. Preserve mail and verification records.
 
 1. Activate the domain in the intended Cloudflare account. Check that both hostnames are available for the Worker.
-2. In GitHub, create a production environment with secrets `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`. Scope the token to the intended account and zone for Worker deployment and custom domains.
+2. In GitHub, create a production environment restricted to the main branch with secrets `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`. Use the [Cloudflare Workers token instructions](https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/) and restrict it to the intended account and zone. Keep the token out of pull requests and the repository.
 3. After reviewing the public artifact, set the **repository variable** `CLOUDFLARE_DEPLOY` to `true`. Run CI manually on main for the first release. Subsequent successful main pushes deploy automatically. Remove the variable to pause future releases.
 
 Only dist is published. The dashboard, test checkout, manuscript, and database stay out of the deployment. Live ordering requires a separate production backend with durable storage, inventory enforcement, verified webhooks, and live credentials. See [the fulfillment notes](ADMIN.md) before enabling sales.
