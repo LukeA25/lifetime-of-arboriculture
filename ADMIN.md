@@ -1,39 +1,47 @@
 # Family fulfillment dashboard
 
-This local build uses test Stripe payments and test USPS labels only. Keep the working directory private. Serve it with the project server, never a generic static directory server.
+The dashboard is served by the Cloudflare Worker at `/admin`. Test mode uses Stripe test payments and EasyPost test labels. Live keys stay unset until the test purchase has passed.
 
-## Local setup
+## Sign in
 
-Configure one local login per installation. The email and salted scrypt hash live in the ignored .env file. Keep that file and .orders/ out of source control. To change the login, run `.venv/bin/python configure_admin.py` and restart the server.
+Open `/admin` and sign in with the family email and password. The Worker stores a hash of the session token, and the session lasts eight hours. Login is limited to 8 attempts per IP address per 5 minutes.
 
-On a fresh machine, create a Python virtual environment named .venv and install dependencies with `.venv/bin/python -m pip install -r requirements.txt`. Set STRIPE_PK and STRIPE_SK to test keys in .env, then configure the login.
+The existing password hash stays in the Worker secret `ADMIN_HASH`, with the email in `ADMIN_EMAIL`. Do not put either value in git.
 
-Run `.venv/bin/python server.py` and open http://127.0.0.1:8765/admin. Restart after any .env edit. Sessions last eight hours or until the server restarts.
+## Settings
 
-## Stripe test orders
+Set these on the Worker, not in the repository:
 
-For reliable order capture, use a signed Stripe webhook. With Stripe CLI installed and signed into the same sandbox, run
+- `STORE_MODE`: `test` or `live`
+- `CHECKOUT_ENABLED`: `false` until public ordering opens. While it is false, checkout returns `Orders are not open yet.`
+- Test keys: `STRIPE_PK`, `STRIPE_SK`, `STRIPE_WEBHOOK_SECRET`, `EASYPOST_TEST_KEY`
+- Live keys: `STRIPE_PROD_PK`, `STRIPE_PROD_SK`, `STRIPE_PROD_WEBHOOK_SECRET`, `EASYPOST_PROD_KEY`
+- `SHIP_FROM_JSON`, `PARCELS_JSON`, and `MEDIA_MAIL_ELIGIBLE`
 
-    stripe listen --events checkout.session.completed,checkout.session.async_payment_succeeded --forward-to http://127.0.0.1:8765/api/stripe/webhook
+The Worker refuses checkout if the Stripe or EasyPost key prefix does not match `STORE_MODE`. A live Stripe secret may start with `sk_live_` or `rk_live_`.
 
-Put the listener's whsec_ signing secret in STRIPE_WEBHOOK_SECRET in .env and restart the Python server. Keep the listener running. New paid sessions from this checkout also get recorded when the confirmation page retrieves them. Duplicate events are safe. Earlier orders without the store marker are excluded. The dashboard does not reconcile refunds or send tracking emails.
+## Stripe webhook
 
-## EasyPost
+Create a webhook for the deployed Worker and subscribe to `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.expired`, and `charge.refunded`. Save that endpoint's signing secret on the Worker. Do not reuse the local Stripe CLI secret.
 
-In the EasyPost Dashboard under Account Settings → API Keys, copy a Test key into EASYPOST_TEST_KEY in .env. Keep credentials on the server. Never send them through chat or include them in browser scripts.
+The success page can also record a paid session. Duplicate deliveries do not create a second order. A full refund in the Stripe Dashboard marks the order `Refunded` and returns the books to available stock.
 
-Use one line per setting. These are illustrative values only. Replace the sender and use measured packed dimensions in inches and total weight in ounces. Add a parcel entry for each supported quantity from 1 through 20. Missing packages stop quoting.
+## Parcels
 
-    SHIP_FROM_JSON={"name":"Sender name","street1":"123 Example St","city":"Boston","state":"MA","zip":"02108","country":"US"}
-    PARCELS_JSON={"1":{"length":12,"width":9,"height":1,"weight":15},"2":{"length":12,"width":9,"height":2,"weight":29}}
-    MEDIA_MAIL_ELIGIBLE=false
+Use measured packed dimensions in inches and total weight in ounces. The sample values below are not confirmed measurements.
 
-After confirming USPS eligibility for the finished book and enclosures, change MEDIA_MAIL_ELIGIBLE to true to compare Media Mail and Ground Advantage. The lowest eligible returned USPS price is used.
+```
+SHIP_FROM_JSON={"name":"Sender name","street1":"123 Example St","city":"Boston","state":"MA","zip":"02108","country":"US"}
+PARCELS_JSON={"1":{"length":12,"width":9,"height":1,"weight":15},"2":{"length":12,"width":9,"height":2,"weight":29}}
+MEDIA_MAIL_ELIGIBLE=false
+```
+
+Test quotes may use quantities 1 and 2. Live label purchase stays blocked until every quantity from 1 through 20 has a measured parcel. Leave Media Mail off until the finished book is confirmed eligible.
 
 ## Packing
 
-Open an order to check its address, customer note and quantity. Select paid orders and mark them hand-delivered, or review postage and confirm the test labels. The PDF has two rotated labels per US Letter sheet. Print single-sided at actual size. Download saved labels under Labels to print or Mailed. Mark mailed after handing packages to USPS.
+Select paid orders and mark them hand-delivered, or review postage and buy labels. The PDF has two labels per US Letter sheet. Print single-sided at actual size. Test mode prints `TEST ONLY` on the sheet. Download saved labels under Labels to print or Mailed. Mark mailed after handing packages to USPS.
 
-For interrupted purchases, refresh and check the Check purchases filter. This retrieves the original shipment without purchasing again. If the carrier has no label, reconcile it in EasyPost before making any changes. Successfully saved labels remain available separately.
+If a purchase is interrupted, use Check purchases. That retrieves the original shipment and does not buy again.
 
-Inventory is a planning counter only. It deducts all paid book quantities from cumulative supply. It does not reserve units or prevent overselling. This local build has no live checkout or production label mode. Before launch, implement atomic stock reservations and expiry, deploy behind HTTPS with persistent private storage and backups, rotate the login, configure live payment and shipping credentials separately and verify the entire workflow.
+Inventory reserves books when a book checkout starts, releases them if Stripe expires the session, and refuses checkout when supply is unset or too low. A paid order is always saved. If stock is short when payment arrives, the order status is `Needs review`.

@@ -1,5 +1,7 @@
 .env
 .env.*
+.dev.vars
+wrangler.preview.jsonc
 .venv/
 __pycache__/
 *.pyc

@@ -1,7 +1,31 @@
 {
   "name": "lifetime-of-arboriculture",
-  "compatibility_date": "2026-01-01",
-  "assets": { "directory": "./dist" },
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-26",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/admin", "/admin/"]
+  },
+  "vars": {
+    "STORE_MODE": "test",
+    "CHECKOUT_ENABLED": "false",
+    "MEDIA_MAIL_ELIGIBLE": "false"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "arbor",
+      "database_id": "4e2b5127-0bb0-48a7-968c-2005a234cfb0",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "LABELS",
+      "bucket_name": "arbor-labels"
+    }
+  ],
   "routes": [
     { "pattern": "lifetimeofarboriculture.com", "custom_domain": true },
     { "pattern": "www.lifetimeofarboriculture.com", "custom_domain": true }

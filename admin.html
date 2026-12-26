@@ -24,12 +24,12 @@
   </form>
 </main>
 <main id="desk" hidden>
-<header><div class="wrap bar"><strong>A Lifetime of Arboriculture</strong><span>Test mode</span><button class="plain" id="logout">Sign out</button></div></header>
+<header><div class="wrap bar"><strong>A Lifetime of Arboriculture</strong><span id="mode">Test mode</span><button class="plain" id="logout">Sign out</button></div></header>
 <div class="wrap">
 <div class="bar heading"><h1>Orders</h1><button id="refresh" class="outline">Refresh</button></div>
 <section id="stats"></section>
 <details class="inventory"><summary id="remaining">Inventory</summary>
-<p>Enter all copies received so far, excluding gifts and offline sales. Paid online orders are deducted automatically. This test counter does not block checkout.</p>
+<p>Enter all copies received so far, excluding gifts and offline sales. Paid online orders and open checkouts are deducted automatically. Checkout stops when no copies remain.</p>
 <label>Total supply <input id="supply" type="number" min="0" max="1000000"></label>
 <button id="stock">Save inventory</button></details>
 <details id="setup"><summary>Finish setup</summary><div id="settings"></div></details>
