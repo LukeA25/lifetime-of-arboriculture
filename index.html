@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c120c">
+  <meta name="description" content="A Lifetime of Arboriculture collects David M. Anderson’s published articles on trees, pruning, sales and running a crew. Paperback, $40.">
+  <title>A Lifetime of Arboriculture | David M. Anderson</title>
+  <link rel="preload" href="fonts/files/mont-4.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="fonts/files/new-4.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/bg-lookup.jpg" as="image">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="css/site.css">
+  <style>
+    .hero {
+      position: relative;
+      isolation: isolate;
+      min-height: calc(100svh - 64px); /* leaves the torn edge and a strip of the next photo showing */
+      display: grid;
+      align-items: center;
+      padding: 96px 0 0;
+      overflow: hidden;
+    }
+    .hero-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: 0;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(6, 10, 6, 0.58) 0%, rgba(6, 10, 6, 0.4) 42%, rgba(6, 10, 6, 0.7) 100%);
+      z-index: 1;
+    }
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+      width: min(1120px, 86%);
+      margin: 0 auto;
+      padding-bottom: 28px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 40px;
+      align-items: center;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
+    }
+    .hero-copy > div { min-width: 0; max-width: 100%; }
+    section[id], main[id] { scroll-margin-top: 88px; }
+    h1 {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 700;
+      font-size: clamp(2.4rem, 5.4vw, 4.4rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin: 0 0 16px;
+      max-width: min(12ch, 100%);
+      overflow-wrap: break-word;
+    }
+    .sub {
+      margin: 0;
+      color: var(--ink);
+      font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+      line-height: 1.45;
+      text-wrap: balance;
+    }
+    .hero .actions { margin-top: 26px; }
+
+    section[id] { scroll-margin-top: 72px; }
+    .stage { justify-self: end; }
+    /* On short screens the book shrinks so the next section still shows. */
+    @media (min-width: 861px) { .hero .stage { width: min(480px, 100%, max(300px, calc((100svh - 240px) * 0.773 + 72px))); } }
+
+    .band { padding: 112px var(--gutter); }
+    .band > .inner { position: relative; z-index: 1; width: min(1120px, 100%); margin: 0 auto; }
+    h2 {
+      font-weight: 700;
+      font-size: clamp(2rem, 4vw, 3.3rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin: 0 0 22px;
+    }
+    .band p { line-height: 1.65; font-size: 1.15rem; color: var(--muted); max-width: 56ch; margin: 0 0 28px; }
+
+    .david { padding-block: 130px 150px; }
+    .david h2 { font-size: clamp(2rem, 3.6vw, 3rem); }
+    /* Torn paper between the canopy and the forest. */
+    .torn { position: absolute; z-index: 0; left: 0; right: 0; top: -24px; height: 48px; background: url(assets/torn-edge.svg) repeat-x center / 2400px 48px; filter: drop-shadow(0 5px 7px rgba(0, 0, 0, 0.45)); }
+    .david > .scene-photo { transform: scaleX(-1); }
+    .david::before { background: linear-gradient(90deg, rgba(6, 10, 6, 0.15), rgba(6, 10, 6, 0.8) 54%, rgba(6, 10, 6, 0.84)); }
+    .david .inner { display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: 64px; align-items: center; }
+    .prints { position: relative; padding-bottom: 130px; }
+    .prints .print:first-child { width: 72%; transform: rotate(-3deg); }
+    .prints .print:last-of-type { position: absolute; right: 0; bottom: 0; width: 60%; padding: 9px; transform: rotate(4deg); }
+    .prints .leaf { width: 104px; left: -34px; bottom: 74px; z-index: 2; --turn: -24deg; }
+
+    .inside { position: relative; padding-block: 72px 130px; }
+    .inside h2 { margin-bottom: 14px; }
+    /* An open page of the book, with index tabs down its left edge. */
+    .topics { display: grid; grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr); grid-template-rows: repeat(6, auto) 1fr; row-gap: 8px; margin-top: 40px; }
+    .topics::before, .topics::after { content: ""; grid-column: 2; grid-row: 1 / -1; box-shadow: 0 18px 44px rgba(0, 0, 0, 0.4); }
+    .topics::before { background: #d9d4c4; transform: rotate(2.2deg); }
+    .topics::after { background: #ebe7da; transform: rotate(1deg); }
+    .topics h3 { position: relative; margin: 0; grid-column: 1; }
+    .topics h3:first-child { margin-top: 34px; }
+    .topic {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      width: calc(100% - 18px);
+      min-height: 66px;
+      margin-left: 18px;
+      padding: 10px 20px 10px 24px;
+      border: 0;
+      background: #2d3b30;
+      color: var(--ink);
+      font: inherit;
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      text-align: left;
+      cursor: pointer;
+      transition: margin-left 320ms cubic-bezier(0.22, 1, 0.36, 1), width 320ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, color 180ms ease;
+    }
+    .topic svg { flex: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: square; }
+    .topic:hover { margin-left: 6px; width: calc(100% - 6px); background: #3a4a3d; }
+    .topic[aria-expanded="true"] { margin-left: 0; width: 100%; background: #fbfaf6; color: #1a2a1c; }
+    .js h3:has([aria-expanded="true"]) { z-index: 3; }
+    .panel { position: relative; z-index: 2; grid-column: 2; grid-row: 1 / -1; min-height: 550px; padding: 54px clamp(28px, 4.5vw, 64px); background: #fbfaf6; color: #1f2a1e; }
+    .js .panel:not(.is-open) { display: none; }
+    .band .panel-title { margin: 0 0 26px; max-width: 18ch; color: #1a2a1c; font-family: "Montserrat", sans-serif; font-size: clamp(1.6rem, 2.6vw, 2.3rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.12; text-wrap: balance; }
+    .panel ul { list-style: none; margin: 0; padding: 0; }
+    .panel li { display: flex; align-items: baseline; gap: 10px; padding: 11px 0; font-size: 1.18rem; line-height: 1.35; }
+    .panel li > span { flex: 0 1 auto; }
+    .panel li i { flex: 1 1 20px; min-width: 20px; border-bottom: 2px dotted #a9ab9c; transform: translateY(-4px); }
+    .panel li b { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+    /* Ordering and contributing on the left, a letter with David's contact details on the right. */
+    .buy { padding-block: 130px 150px; }
+    .buy::before { background: linear-gradient(90deg, rgba(8, 12, 8, 0.86), rgba(8, 12, 8, 0.7) 55%, rgba(8, 12, 8, 0.4)); }
+    .buy .inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 56px 96px; align-items: center; }
+    .buy h2 { margin-bottom: 14px; }
+    .buy .copy p { max-width: 50ch; margin-bottom: 22px; }
+    .buy h3 { margin: 52px 0 12px; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+    .letter { position: relative; padding: 48px 40px 44px; background: #fbfaf6; color: #1f2a1e; box-shadow: 0 22px 50px rgba(0, 0, 0, 0.5); transform: rotate(1.6deg); }
+    .letter h2 { color: #1a2a1c; font-size: clamp(1.8rem, 2.6vw, 2.3rem); }
+    .letter p { margin: 0 0 18px; color: #1f2a1e; }
+    .letter a { display: flex; align-items: center; width: fit-content; min-height: 44px; font-weight: 600; text-underline-offset: 4px; overflow-wrap: anywhere; }
+    .letter .mail { font-family: "Montserrat", sans-serif; font-size: 1.2rem; letter-spacing: -0.02em; }
+    .letter a:focus-visible { outline-color: #1a2a1c; }
+    .letter .leaf { width: 112px; right: -34px; bottom: -36px; --turn: 30deg; --drift: 24px; }
+
+    @keyframes settle { from { opacity: 0; transform: translateY(14px); } }
+    @media (prefers-reduced-motion: no-preference) {
+      .js .panel.is-changed > * { animation: settle 420ms cubic-bezier(0.22, 1, 0.36, 1); }
+    }
+    @media (prefers-reduced-motion: reduce) { .topic { transition: none; } }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; padding-top: 80px; }
+      .hero-copy { width: calc(100% - 40px); gap: 14px; padding-bottom: 14px; }
+      .hero .stage { width: min(280px, 74vw); }
+      .hero { min-height: calc(100svh - 58px); }
+      .hero .actions { justify-content: center; gap: 10px; margin-top: 18px; }
+      .hero .actions .btn { padding: 0 16px; }
+      .hero-copy { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+      h1 { max-width: min(14ch, 100%); font-size: clamp(2.1rem, 9vw, 2.8rem); }
+      .stage { justify-self: center; }
+      .band { padding-block: 76px; }
+      .david .inner { grid-template-columns: 1fr; gap: 36px; }
+      .david { padding-block: 84px 120px; }
+      .david::before { background: rgba(6, 10, 6, 0.66); }
+      .prints { width: min(330px, 100%); padding-bottom: 96px; }
+      .prints .leaf { left: -14px; width: 76px; bottom: 50px; }
+      .inside { padding-block: 48px 90px; }
+      .topics { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; margin-top: 26px; }
+      .topics::before, .topics::after { display: none; }
+      .topics h3:first-child { margin-top: 0; }
+      .topic, .topic:hover, .topic[aria-expanded="true"] { margin-left: 0; width: 100%; min-height: 60px; padding-inline: 20px; }
+      .topic svg { transform: rotate(90deg); }
+      .topic[aria-expanded="true"] svg { transform: rotate(-90deg); }
+      .panel { grid-column: 1; grid-row: auto; min-height: 0; margin-top: -8px; padding: 4px 20px 22px; }
+      .band .panel-title { display: none; }
+      .panel li { font-size: 1.1rem; }
+      .buy { padding-block: 90px 100px; }
+      .buy::before { background: rgba(8, 12, 8, 0.72); }
+      .buy .inner { grid-template-columns: minmax(0, 1fr); }
+      .letter { padding: 38px 26px 40px; }
+      .letter .leaf { width: 84px; right: -8px; bottom: -34px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to Content</a>
+  <nav class="branch" aria-label="On this page">
+    <svg class="stem" viewBox="0 0 28 430" width="28" height="430" aria-hidden="true"><path d="M14 0 C22 40 6 70 13 112 S24 176 14 216 S4 290 13 330 S22 392 14 430"/></svg>
+    <svg class="stem stem-grown" viewBox="0 0 28 430" width="28" height="430" aria-hidden="true"><path d="M14 0 C22 40 6 70 13 112 S24 176 14 216 S4 290 13 330 S22 392 14 430"/></svg>
+    <a href="#top"><img src="assets/leaves/leaf-1.webp" alt=""><span>Cover</span></a>
+    <a href="#about"><img src="assets/leaves/leaf-3.webp" alt=""><span>David</span></a>
+    <a href="#contents"><img src="assets/leaves/leaf-5.webp" alt=""><span>Inside</span></a>
+    <a href="#order"><img src="assets/leaves/leaf-1.webp" alt=""><span>Order</span></a>
+  </nav>
+  <header class="top" id="topbar">
+    <nav aria-label="Main">
+      <a class="nav-about" href="about.html"><img src="assets/portrait-thumb.jpg" width="96" height="96" alt="">About David</a>
+      <a class="btn" href="checkout.html">Order<span class="nav-wide">&nbsp;the Book</span></a>
+    </nav>
+  </header>
+
+  <main id="main" class="walk">
+    <section class="hero" id="top">
+      <img class="hero-photo" src="assets/bg-lookup.jpg" width="1280" height="720" fetchpriority="high" alt="">
+      <div class="hero-copy">
+        <div>
+          <h1 translate="no">A Lifetime of Arboriculture</h1>
+          <p class="sub">A collection of published works by <span translate="no">David M. Anderson</span></p>
+          <div class="actions">
+            <a class="btn" href="checkout.html">Order the Book</a>
+            <a class="btn btn-ghost" href="#contents">See What’s Inside</a>
+          </div>
+        </div>
+        <div class="stage">
+          <div class="perspective">
+            <div class="book">
+              <div class="back face" aria-hidden="true"></div>
+              <div class="pages" aria-hidden="true"></div>
+              <div class="top-pages" aria-hidden="true"></div>
+              <div class="front face">
+                <img src="assets/cover-redtree.png" width="791" height="1024" alt="Cover of A Lifetime of Arboriculture by David M. Anderson">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band scene melt melt-down david" id="about">
+      <img class="scene-photo" src="assets/bg-path.jpg" width="1280" height="720" alt="">
+      <div class="torn" aria-hidden="true"></div>
+      <div class="inner">
+        <div class="prints">
+          <figure class="print"><img src="assets/portrait.jpg" width="480" height="550" alt="David M. Anderson"></figure>
+          <figure class="print"><img src="assets/talk.png" width="500" height="376" loading="lazy" alt="David with his family at TCI Expo ’26 in Tampa"></figure>
+          <img class="leaf leaf-drift" src="assets/leaves/leaf-3.webp" width="290" height="220" loading="lazy" alt="">
+        </div>
+        <div>
+          <h2>David has spent his career caring for trees</h2>
+          <p>He is a Massachusetts certified arborist, a Certified Treecare Safety Professional and a manager at Mayer Tree Service in Essex, Massachusetts. Along the way he wrote about the work for trade magazines and association newsletters. This book brings those articles together.</p>
+          <a class="btn" href="about.html">Read About David</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band inside" id="contents">
+      <div class="inner">
+        <h2>What’s in the Book</h2>
+        <p>Pick a section to see what’s in it.</p>
+        <div class="topics">
+          <h3><button type="button" class="topic" id="topic-anecdotes" aria-expanded="true" aria-controls="panel-anecdotes"><span>Anecdotes and Observations</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></h3>
+          <div class="panel" id="panel-anecdotes" role="region" aria-labelledby="topic-anecdotes">
+            <p class="panel-title">Anecdotes and Observations of a “Type A” Arborist</p>
+            <ul>
+              <li><span>Career, Life, and Stewartia Seedlings</span><i aria-hidden="true"></i><b><span class="visually-hidden">page </span>8</b></li>
+              <li><span>The Unfulfilled Promise of Urban Tree Planting</span><i aria-hidden="true"></i><b><span class="visually-hidden">page </span>11</b></li>
+              <li><span>The Ghost of Christmas Future</span><i aria-hidden="true"></i><b><span class="visually-hidden">page </span>14</b></li>
+              <li><span>A Fool for a Client</span><i aria-hidden="true"></i><b><span class="visually-hidden">page </span>16</b></li>
+              <li><span>Baseball, Trees, and Risk</span><i aria-hidden="true"></i><b><span class="visually-hidden">page </span>17</b></li>
+            </ul>
+          </div>
+          <h3><button type="button" class="topic" id="topic-management" aria-expanded="false" aria-controls="panel-management"><span>Management</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></h3>
+          <div class="panel" id="panel-management" role="region" aria-labelledby="topic-management">
+            <p class="panel-title">Management</p>
+            <ul>
+              <li><span>It’s Not Easy to be a Role Model</span><i aria-hidden="true"></i><b><span class="visually-hidden">page </span>20</b></li>
+              <li><span>Feedback: Why Are We So Afraid</span><i aria-hidden="true"></i><b><span class="visually-hidden">page </span>22</b></li>
+              <li><span>Find the Time</span><i aria-hidden="true"></i><b><span class="visually-hidden">page </span>24</b></li>
+              <li><span>Recommended Reading List</span><i aria-hidden="true"></i><b><span class="visually-hidden">page </span>25</b></li>
+            </ul>
+          </div>
+          <h3><button type="button" class="topic" id="topic-recruiting" aria-expanded="false" aria-controls="panel-recruiting"><span>Recruiting and Retention</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></h3>
+          <div class="panel" id="panel-recruiting" role="region" aria-labelledby="topic-recruiting">
+            <p class="panel-title">Recruiting and Retention</p>
+            <ul>
+              <li><span>Who is Your Next Crew Leader?</span><i aria-hidden="true"></i><b><span class="visually-hidden">page </span>28</b></li>
+              <li><span>I Can’t Find Good Help</span><i aria-hidden="true"></i><b><span class="visually-hidden">page </span>31</b></li>
+              <li><span>Need Good People? Have an Open House</span><i aria-hidden="true"></i><b><span class="visually-hidden">page </span>35</b></li>
+              <li><span>The Employee Referral Bonus</span><i aria-hidden="true"></i><b><span class="visually-hidden">page </span>37</b></li>
+              <li><span>Student Outreach</span><i aria-hidden="true"></i><b><span class="visually-hidden">page </span>38</b></li>
+            </ul>
+          </div>
+          <h3><button type="button" class="topic" id="topic-pruning" aria-expanded="false" aria-controls="panel-pruning"><span>Pruning</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></h3>
+          <div class="panel" id="panel-pruning" role="region" aria-labelledby="topic-pruning">
+            <p class="panel-title">Pruning</p>
+            <ul>
+              <li><span>Hand Snipping as Opposed to Shearing</span><i aria-hidden="true"></i><b><span class="visually-hidden">page </span>42</b></li>
+              <li><span>Rejuvenation Pruning</span><i aria-hidden="true"></i><b><span class="visually-hidden">page </span>43</b></li>
+              <li><span>A Guide to the Pruning Decision Process</span><i aria-hidden="true"></i><b><span class="visually-hidden">page </span>45</b></li>
+              <li><span>American Holly Pruning</span><i aria-hidden="true"></i><b><span class="visually-hidden">page </span>50</b></li>
+              <li><span>Now What?</span><i aria-hidden="true"></i><b><span class="visually-hidden">page </span>52</b></li>
+            </ul>
+          </div>
+          <h3><button type="button" class="topic" id="topic-sales" aria-expanded="false" aria-controls="panel-sales"><span>Sales</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></h3>
+          <div class="panel" id="panel-sales" role="region" aria-labelledby="topic-sales">
+            <p class="panel-title">Sales</p>
+            <ul>
+              <li><span>A Successful Sales Process Outline</span><i aria-hidden="true"></i><b><span class="visually-hidden">page </span>56</b></li>
+              <li><span>The Sales Rep Recipe</span><i aria-hidden="true"></i><b><span class="visually-hidden">page </span>60</b></li>
+              <li><span>Sales Appointment Process</span><i aria-hidden="true"></i><b><span class="visually-hidden">page </span>64</b></li>
+              <li><span>Increase Sales Using Digital Content</span><i aria-hidden="true"></i><b><span class="visually-hidden">page </span>65</b></li>
+              <li><span>Selling as a Consultant. Never Be the Low Bidder</span><i aria-hidden="true"></i><b><span class="visually-hidden">page </span>68</b></li>
+            </ul>
+          </div>
+          <h3><button type="button" class="topic" id="topic-recognition" aria-expanded="false" aria-controls="panel-recognition"><span>Recognition</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></h3>
+          <div class="panel" id="panel-recognition" role="region" aria-labelledby="topic-recognition">
+            <p class="panel-title">Recognition</p>
+            <ul>
+              <li><span>2026 MNLA President’s Award</span><i aria-hidden="true"></i><b><span class="visually-hidden">page </span>76</b></li>
+              <li><span>MAA Member Spotlight</span><i aria-hidden="true"></i><b><span class="visually-hidden">page </span>78</b></li>
+              <li><span>Arbor Day Card</span><i aria-hidden="true"></i><b><span class="visually-hidden">page </span>79</b></li>
+              <li><span>TCI Magazine Editorial Board</span><i aria-hidden="true"></i><b><span class="visually-hidden">page </span>80</b></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band scene melt buy" id="order">
+      <img class="scene-photo" src="assets/bg-shafts.jpg" width="1280" height="720" loading="lazy" alt="">
+      <div class="inner">
+        <div class="copy">
+          <h2>Order a Copy</h2>
+          <p>The paperback is $40, and you can order more than one.</p>
+          <a class="btn" href="checkout.html">Order the Book</a>
+          <h3>Contribute to David’s care</h3>
+          <p>David was diagnosed with pancreatic cancer in March 2026. Proceeds from the book, along with voluntary contributions, go toward supporting him throughout his treatment and easing the cost of his care.</p>
+          <a class="btn btn-ghost" href="checkout.html?books=0">Make a Contribution</a>
+        </div>
+        <div class="letter" id="contact">
+          <h2>Questions?</h2>
+          <p>Send David an email, or find him on LinkedIn.</p>
+          <a class="mail" href="mailto:danderson@mayertree.com" translate="no">danderson@mayertree.com</a>
+          <a href="https://www.linkedin.com/in/david-anderson-8a648436/" target="_blank" rel="noopener noreferrer">David on LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a>
+          <img class="leaf leaf-drift" src="assets/leaves/leaf-1.webp" width="316" height="232" loading="lazy" alt="">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>David M. Anderson, A Lifetime of Arboriculture</span>
+  </footer>
+  <script src="js/branch.js"></script>
+  <script>
+    const topics = [...document.querySelectorAll(".topic")];
+    const openTopic = (topic, animate) => {
+      const before = topic.getBoundingClientRect().top;
+      topics.forEach((item) => {
+        const on = item === topic;
+        const panel = document.getElementById(item.getAttribute("aria-controls"));
+        item.setAttribute("aria-expanded", String(on));
+        panel.classList.toggle("is-open", on);
+        panel.classList.toggle("is-changed", on && animate);
+      });
+      // On phones the panel above may close, so keep the tapped heading in place.
+      const shift = topic.getBoundingClientRect().top - before;
+      if (animate && Math.abs(shift) > 20) window.scrollBy({ top: shift, behavior: "instant" });
+    };
+    document.documentElement.classList.add("js");
+    openTopic(topics[0], false);
+    topics.forEach((topic) => topic.addEventListener("click", () => openTopic(topic, true)));
+  </script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c120c">
+  <meta name="robots" content="noindex">
+  <title>Thank You | A Lifetime of Arboriculture</title>
+  <link rel="preload" href="fonts/files/mont-4.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="fonts/files/new-4.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="css/site.css">
+  <style>
+    main { min-height: calc(100svh - 124px); display: grid; align-items: center; padding: 120px var(--gutter) 72px; }
+    main > .scene-photo { object-position: 78% center; }
+    main::before { background: linear-gradient(90deg, rgba(6, 9, 6, 0.76), rgba(6, 9, 6, 0.36) 55%, transparent); }
+    .copy { position: relative; z-index: 1; max-width: 540px; text-shadow: 0 0 5px rgba(6, 9, 6, 0.9), 0 1px 14px rgba(6, 9, 6, 0.9); }
+    h1 { margin: 0 0 20px; font-size: clamp(2.8rem, 6.5vw, 5.4rem); line-height: 1; letter-spacing: -0.035em; }
+    p { margin: 0 0 24px; font-size: 1.2rem; line-height: 1.6; color: var(--ink); }
+    dl { margin: 0 0 32px; font-size: 1.1rem; }
+    .kept { margin: 0 0 28px; max-width: 420px; }
+    .kept strong { display: block; margin-bottom: 6px; font-family: "Montserrat", sans-serif; }
+    .kept span { display: block; color: var(--muted); line-height: 1.5; white-space: pre-wrap; }
+    dl div { display: flex; justify-content: space-between; gap: 20px; max-width: 360px; padding: 5px 0; }
+    dd { margin: 0; font-variant-numeric: tabular-nums; }
+    dl .sum { font-weight: 600; font-size: 1.3rem; }
+
+    .fall { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .fall img { position: absolute; top: 0; left: 0; max-width: none; will-change: transform; }
+    @media (max-width: 860px) {
+      main { align-items: end; }
+      main::before { background: linear-gradient(180deg, transparent 10%, rgba(6, 9, 6, 0.88) 60%); }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to Content</a>
+  <header class="top">
+    <a class="home-link" href="index.html"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg><span><span class="long">Back to </span>Home</span></a>
+    <nav aria-label="Main">
+      <a class="nav-about" href="about.html"><img src="assets/portrait-thumb.jpg" width="96" height="96" alt="">About David</a>
+      <a class="btn" href="checkout.html">Order<span class="nav-wide">&nbsp;the Book</span></a>
+    </nav>
+  </header>
+
+  <main id="main" class="scene">
+    <img class="scene-photo" src="assets/autumn-wide.webp" width="1280" height="720" alt="">
+    <div class="fall" id="fall" aria-hidden="true"></div>
+    <div class="copy">
+      <h1 id="heading">One moment</h1>
+      <p id="message" role="status">Checking your payment…</p>
+      <dl id="receipt" hidden></dl>
+      <p class="kept" id="kept" hidden><strong>Your note for David</strong><span id="kept-note"></span></p>
+      <div class="actions">
+        <a class="btn" href="about.html">Read About David</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <span>David M. Anderson, A Lifetime of Arboriculture</span>
+    <ul>
+      <li><a href="mailto:danderson@mayertree.com" translate="no">danderson@mayertree.com</a></li>
+    </ul>
+  </footer>
+  <script src="js/leaves.js"></script>
+  <script>
+    const heading = document.getElementById("heading");
+    const message = document.getElementById("message");
+    const receipt = document.getElementById("receipt");
+    const money = (cents) => (cents / 100).toLocaleString("en-US", { style: "currency", currency: "USD" });
+    const addRow = (label, cents, className) => {
+      const row = document.createElement("div");
+      const dt = document.createElement("dt");
+      const dd = document.createElement("dd");
+      if (className) row.className = className;
+      dt.textContent = label;
+      dd.textContent = money(cents);
+      row.append(dt, dd);
+      receipt.append(row);
+    };
+    const show = (title, text) => {
+      heading.textContent = title;
+      message.textContent = text;
+    };
+
+    const loadOrder = async () => {
+      const id = new URLSearchParams(location.search).get("session_id");
+      if (!id) {
+        show("No order here", "This page shows your order after you pay. If you already paid, email danderson@mayertree.com.");
+        return;
+      }
+      try {
+        const response = await fetch("/api/session?session_id=" + encodeURIComponent(id));
+        const order = await response.json();
+        if (!response.ok) throw new Error(order.error);
+        if (order.payment_status !== "paid") {
+          show("Not paid yet", "Stripe hasn’t marked this payment as paid. If you finished checkout, email danderson@mayertree.com.");
+          return;
+        }
+        const thanks = order.books > 0
+          ? "Your order went through. Thank you for reading David’s work and supporting him."
+          : "Your contribution went through. Thank you for supporting David.";
+        show("Thank you", thanks);
+        if (order.books > 0) addRow(order.books === 1 ? "1 book" : order.books + " books", order.books_cents);
+        if (order.contribution_cents > 0) addRow("Contribution", order.contribution_cents);
+        if (order.tax_cents > 0) addRow("Sales tax", order.tax_cents);
+        addRow("Total", order.amount_total, "sum");
+        receipt.hidden = false;
+        if (order.note) {
+          document.getElementById("kept-note").textContent = order.note;
+          document.getElementById("kept").hidden = false;
+        }
+        startLeaves(document.getElementById("fall"));
+        try {
+          sessionStorage.removeItem("draft-order");
+        } catch {}
+      } catch (error) {
+        show("We couldn’t load your order", "If you paid, email danderson@mayertree.com and we’ll check it.");
+      }
+    };
+    loadOrder();
+  </script>
+</body>
+</html>

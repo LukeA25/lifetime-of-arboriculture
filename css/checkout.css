@@ -1,0 +1,97 @@
+/* The order page. Its form sits on a lighter green than the top bar. */
+:root { --panel: #19261c; --field: #2b3d2f; --field-hover: #38503d; }
+html { scroll-padding-top: 96px; } /* keeps focused fields clear of the top bar */
+.top { position: sticky; background: var(--bg); }
+main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: calc(100svh - 76px); }
+.order { background: var(--panel); padding: 56px clamp(28px, 5vw, 88px) 72px var(--gutter); }
+.order > * { max-width: 560px; }
+h1 { margin: 0 0 36px; font-size: clamp(2.1rem, 3.6vw, 3.1rem); line-height: 1.06; letter-spacing: -0.03em; }
+h2, legend, .note label { padding: 0; font-family: "Montserrat", sans-serif; font-size: 1.25rem; font-weight: 600; letter-spacing: -0.01em; }
+h2 { margin: 0 0 4px; }
+legend { margin-bottom: 6px; }
+.hint { margin: 0; color: var(--muted); line-height: 1.5; }
+
+.item { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; gap: 20px; align-items: center; margin-bottom: 40px; }
+.item img { width: 92px; }
+.stepper { display: grid; grid-template-columns: 48px 52px 48px; background: var(--field); }
+.stepper button, .stepper input { height: 48px; border: 0; background: none; color: var(--ink); font: inherit; font-size: 1.2rem; text-align: center; }
+.stepper button { cursor: pointer; font-size: 1.5rem; line-height: 1; }
+.stepper button:hover:not(:disabled) { background: rgba(247, 247, 244, 0.12); }
+.stepper button:disabled { opacity: 0.35; cursor: default; }
+.stepper input { width: 100%; padding: 0; font-weight: 600; font-variant-numeric: tabular-nums; appearance: textfield; -moz-appearance: textfield; }
+.stepper input::-webkit-inner-spin-button { display: none; }
+
+fieldset { min-width: 0; margin: 0 0 36px; padding: 0; border: 0; }
+.choices { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 18px; }
+.choices label { position: relative; }
+.choices input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.choices span { display: grid; place-items: center; min-height: 52px; background: var(--field); font-weight: 600; font-variant-numeric: tabular-nums; }
+.choices input:hover + span { background: var(--field-hover); }
+.choices input:checked + span { background: var(--crimson); }
+.choices input:focus-visible + span { outline: 3px solid var(--btn); outline-offset: 3px; }
+.money { display: flex; align-items: center; height: 52px; margin-top: 8px; padding-left: 18px; background: var(--field); font-weight: 600; cursor: text; }
+.money:hover { background: var(--field-hover); }
+.money.is-chosen { background: var(--crimson); }
+.money input { flex: 1; min-width: 0; height: 100%; padding: 0 18px 0 6px; border: 0; background: none; color: var(--ink); font: inherit; font-size: 1rem; font-variant-numeric: tabular-nums; }
+.money input::placeholder { color: var(--muted); opacity: 1; font-weight: 400; }
+.money:focus-within { outline: 3px solid var(--btn); outline-offset: 3px; }
+.money input:focus { outline: none; }
+
+.note { margin: 0 0 40px; }
+.note label { display: block; margin-bottom: 6px; }
+.note textarea { display: block; width: 100%; min-height: 124px; margin-top: 18px; padding: 14px 16px; border: 0; background: var(--field); color: var(--ink); font: inherit; font-size: 1.05rem; line-height: 1.5; resize: vertical; }
+.note textarea:focus-visible { outline: 3px solid var(--btn); outline-offset: 3px; }
+.note-count { margin: 10px 0 0; color: var(--muted); }
+.note-shown { margin: 0 0 28px; }
+.note-shown p { margin: 6px 0 0; color: var(--muted); line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.totals { margin: 0 0 24px; font-size: 1.1rem; }
+.totals div { display: flex; justify-content: space-between; gap: 20px; padding: 6px 0; color: var(--muted); }
+.totals dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.totals .sum { padding-top: 14px; color: var(--ink); font-family: "Montserrat", sans-serif; font-size: 1.6rem; font-weight: 700; letter-spacing: -0.02em; }
+.order .btn { width: 100%; min-height: 56px; font-size: 1.08rem; }
+.status { min-height: 1.5em; margin: 14px 0 0; line-height: 1.5; color: var(--muted); }
+.status.is-error { color: #ffc9c4; }
+
+.side { position: relative; background: var(--bg-2); }
+/* The photo keeps the height of the screen, so it never resizes when the form does. */
+.side-view { position: sticky; top: 76px; height: calc(100svh - 76px); overflow: hidden; }
+.side-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.5); }
+.side-view { display: grid; grid-template-rows: auto auto; place-content: center; justify-items: center; gap: 26px; }
+/* The book, with two of its own pages tucked behind it. */
+.show { --w: min(32vw, 440px, calc((100svh - 300px) * 0.74)); position: relative; width: var(--w); }
+.show .stage { width: 100%; padding: 0; cursor: pointer; }
+.loose { position: absolute; top: 5%; width: 84%; box-shadow: 0 16px 34px rgba(0, 0, 0, 0.45); }
+.loose-a { left: -17%; transform: rotate(-9deg); }
+.loose-b { right: -19%; transform: rotate(8deg); }
+.look { position: relative; min-width: 190px; }
+.look-small { display: none; min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.payment { max-width: 620px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 72px; }
+.payment h2 { margin-bottom: 20px; font-size: 1.6rem; }
+.payment h2:focus { outline: none; }
+#checkout { min-height: 420px; }
+
+/* While paying, the order is a summary until "Change Order" is pressed. */
+.is-paying .edit { display: none; }
+.is-paying .order h1 { margin-bottom: 28px; }
+.is-paying .item { margin-bottom: 28px; }
+.is-paying.no-books :is(.item, #row-books) { display: none; }
+@media (min-width: 861px) {
+  .is-paying .item { grid-template-columns: 190px minmax(0, 1fr); }
+  .is-paying .item img { width: 190px; }
+}
+
+@media (max-width: 860px) {
+  main { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .order { padding: 36px 20px 48px; }
+  .order > * { max-width: none; }
+  html { scroll-padding-top: 64px; }
+  .side:not(.has-form) { display: none; } /* phones get a Look Inside link by the book instead */
+  body:not(.is-paying) .look-small { display: inline-flex; align-items: center; }
+  .payment { padding: 40px 20px 56px; }
+}
+@media (max-width: 480px) {
+  .item { grid-template-columns: 76px minmax(0, 1fr); }
+  .item img { width: 76px; grid-row: span 2; }
+  .stepper { justify-self: start; }
+}

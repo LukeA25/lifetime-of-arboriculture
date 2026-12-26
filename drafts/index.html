@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c120c">
+  <title>Landing Page Drafts — A Lifetime of Arboriculture</title>
+  <link rel="preload" href="../fonts/files/mont-4.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="../fonts/files/new-4.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../fonts/fonts.css">
+  <style>
+    :root {
+      --bg: #0c120c;
+      --ink: #f7f7f4;
+      --muted: #e4eadc;
+      --line: rgba(247, 247, 244, 0.22);
+      --btn: #f7f7f4;
+      --btn-ink: #142014;
+    }
+    * { box-sizing: border-box; }
+    html { color-scheme: dark; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Outfit", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--btn); outline-offset: 3px; }
+    main {
+      width: min(920px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 56px 0 72px;
+    }
+    h1 {
+      font-family: "Montserrat", sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: -0.03em;
+      margin: 0 0 12px;
+      text-wrap: balance;
+    }
+    .lead {
+      margin: 0 0 32px;
+      color: var(--muted);
+      max-width: 52ch;
+      line-height: 1.6;
+    }
+    .list {
+      display: grid;
+      gap: 14px;
+    }
+    .list a {
+      display: grid;
+      gap: 6px;
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      text-decoration: none;
+      min-height: 44px;
+    }
+    .list a:hover,
+    .list a:focus-visible { background: #141c14; }
+    .list strong {
+      font-family: "Montserrat", sans-serif;
+      font-size: 1.15rem;
+    }
+    .list span { color: var(--muted); line-height: 1.5; }
+    .back {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      margin-top: 28px;
+      color: var(--muted);
+    }
+    .back:hover,
+    .back:focus-visible { color: #fff; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Landing Page Drafts</h1>
+    <p class="lead">Four canopy layouts for A Lifetime of Arboriculture. Each one uses the numbered left rail, which moves as About, Contents, and Contact change.</p>
+    <div class="list">
+      <a href="vertical.html">
+        <strong>Vertical</strong>
+        <span>Title, price, and cover stacked in the center.</span>
+      </a>
+      <a href="horizontal.html">
+        <strong>Horizontal</strong>
+        <span>Title and order button on the left, book cover on the right.</span>
+      </a>
+      <a href="left.html">
+        <strong>Left</strong>
+        <span>Large left-aligned title, with the cover sitting lower on the right.</span>
+      </a>
+      <a href="cover.html">
+        <strong>Cover</strong>
+        <span>Large book cover on the left, title and order button on the right.</span>
+      </a>
+    </div>
+    <a class="back" href="../index.html">Current landing page</a>
+  </main>
+</body>
+</html>

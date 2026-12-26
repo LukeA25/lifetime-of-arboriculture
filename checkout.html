@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c120c">
+  <title>Order the Book | A Lifetime of Arboriculture</title>
+  <link rel="preload" href="fonts/files/mont-4.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="fonts/files/new-4.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="css/site.css">
+  <script src="https://js.stripe.com/endive/stripe.js"></script>
+  <link rel="stylesheet" href="css/checkout.css">
+  <link rel="stylesheet" href="css/reader.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to Content</a>
+  <header class="top">
+    <a class="home-link" href="index.html"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg><span><span class="long">Back to </span>Home</span></a>
+    <nav aria-label="Main">
+      <a class="nav-about" href="about.html"><img src="assets/portrait-thumb.jpg" width="96" height="96" alt="">About David</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <form class="order" id="order" novalidate>
+      <h1 id="title">Order the Book</h1>
+
+      <div class="item" id="item">
+        <img src="assets/cover-redtree.png" width="791" height="1024" alt="Cover of A Lifetime of Arboriculture">
+        <div>
+          <h2 id="book-name">Paperback</h2>
+          <p class="hint">$40 each</p>
+          <button type="button" class="look-small edit" data-open>Look Inside</button>
+        </div>
+        <div class="stepper edit" role="group" aria-labelledby="book-name">
+          <button type="button" id="fewer" aria-label="One fewer book">−</button>
+          <input id="books" type="number" inputmode="numeric" min="0" max="20" step="1" value="1" aria-label="Number of books">
+          <button type="button" id="more" aria-label="One more book">+</button>
+        </div>
+      </div>
+
+      <fieldset class="edit" aria-describedby="give-hint">
+        <legend>Add a contribution</legend>
+        <p class="hint" id="give-hint">Optional. It goes toward David’s treatment and care, and isn’t tax‑deductible.</p>
+        <div class="choices">
+          <label><input type="radio" name="give" value="0" checked><span>None</span></label>
+          <label><input type="radio" name="give" value="25"><span>$25</span></label>
+          <label><input type="radio" name="give" value="50"><span>$50</span></label>
+          <label><input type="radio" name="give" value="100"><span>$100</span></label>
+        </div>
+        <div class="money" id="money"><span aria-hidden="true">$</span><input id="amount" type="text" inputmode="decimal" autocomplete="off" maxlength="9" placeholder="Other amount" aria-label="Other amount in dollars" aria-describedby="status"></div>
+      </fieldset>
+
+      <div class="note edit">
+        <label for="note">A note for David</label>
+        <p class="hint" id="note-hint">Optional. Tell him what he means to you, or share a memory.</p>
+        <textarea id="note" name="note" maxlength="500" rows="4" aria-describedby="note-hint note-count"></textarea>
+        <p class="note-count" id="note-count" hidden></p>
+      </div>
+      <div class="note-shown" id="note-shown" hidden>
+        <h2>Note for David</h2>
+        <p id="note-text"></p>
+      </div>
+
+      <dl class="totals" aria-live="polite">
+        <div id="row-books"><dt id="label-books"></dt><dd id="sum-books"></dd></div>
+        <div id="row-give"><dt>Contribution</dt><dd id="sum-give"></dd></div>
+        <div id="row-tax" hidden><dt>Sales tax on books</dt><dd id="sum-tax">Added after your address</dd></div>
+        <div class="sum"><dt>Total</dt><dd id="sum-total"></dd></div>
+      </dl>
+      <button class="btn edit" id="continue" type="submit">Continue to Payment</button>
+      <button class="btn btn-ghost" id="change" type="button" hidden>Change Order</button>
+      <p class="status" id="status" role="status"></p>
+    </form>
+
+    <div class="side" id="side">
+      <div class="side-view" id="side-photo">
+        <img class="side-photo" src="assets/bg-lookup.jpg" width="1280" height="720" loading="lazy" alt="">
+        <div class="show">
+          <img class="loose loose-a" src="assets/preview/small-04.webp" width="620" height="802" loading="lazy" alt="">
+          <img class="loose loose-b" src="assets/preview/small-08.webp" width="620" height="802" loading="lazy" alt="">
+          <div class="stage" data-open>
+            <div class="perspective">
+              <div class="book">
+                <div class="back face" aria-hidden="true"></div>
+                <div class="pages" aria-hidden="true"></div>
+                <div class="top-pages" aria-hidden="true"></div>
+                <div class="front face"><img src="assets/cover-redtree.png" width="791" height="1024" alt=""></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="btn look" data-open>Look Inside</button>
+      </div>
+      <section class="payment" id="payment" aria-labelledby="payment-title" hidden>
+        <h2 id="payment-title" tabindex="-1">Payment</h2>
+        <div id="checkout"></div>
+        <p class="status is-error" id="pay-status" role="alert"></p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <span>David M. Anderson, A Lifetime of Arboriculture</span>
+    <ul>
+      <li><a href="mailto:danderson@mayertree.com" translate="no">danderson@mayertree.com</a></li>
+    </ul>
+  </footer>
+  <dialog class="reader" id="reader" aria-label="Preview of the book">
+    <div class="reader-top">
+      <p id="reader-where" aria-live="polite"></p>
+      <button type="button" class="btn btn-ghost" data-close>Close</button>
+    </div>
+    <div class="reader-stage">
+      <!-- Computers: pages that turn -->
+      <div class="flip" id="flip">
+        <div class="end-page">
+          <h2>That’s the end of the preview</h2>
+          <p>The full book has 82 pages.</p>
+          <button type="button" class="btn" data-close>Back to Your Order</button>
+        </div>
+        <div class="sheet"><div class="side-a"><img data-src="assets/preview/page-01.webp" width="1224" height="1584" alt="Cover: A Lifetime of Arboriculture, Collection of Published Works, David M. Anderson"></div><div class="side-b"><img data-src="assets/preview/page-02.webp" width="1224" height="1584" alt="Page 2: contents, from the Preface to Pruning"></div></div>
+        <div class="sheet"><div class="side-a"><img data-src="assets/preview/page-03.webp" width="1224" height="1584" alt="Page 3: contents, Sales and Recognition"></div><div class="side-b"><img data-src="assets/preview/page-04.webp" width="1224" height="1584" alt="Page 4: Preface, over a photo of pink dogwood flowers"></div></div>
+        <div class="sheet"><div class="side-a"><img data-src="assets/preview/page-05.webp" width="1224" height="1584" alt="Page 5: David’s preface"></div><div class="side-b"><img data-src="assets/preview/page-06.webp" width="1224" height="1584" alt="Page 6: Anecdotes and Observations of a “Type A” Arborist, over a photo of beetles on leaves"></div></div>
+        <div class="sheet"><div class="side-a"><img data-src="assets/preview/page-07.webp" width="1224" height="1584" alt="Page 7: introduction to the section"></div><div class="side-b"><img data-src="assets/preview/page-08.webp" width="1224" height="1584" alt="Page 8: Career, Life, and Stewartia Seedlings, with a seedling in a Dunkin’ cup and a young tree in a pot"></div></div>
+        <div class="sheet"><div class="side-a"><img data-src="assets/preview/page-09.webp" width="1224" height="1584" alt="Page 9: the article continues, with a sign reading Stewartia pseudocamellia, Japanese Stewartia, planted 1940"></div><div class="side-b"><img data-src="assets/preview/page-10.webp" width="1224" height="1584" alt="Page 10: the end of the article, with photos of a flower and a grown tree"></div></div>
+      </div>
+      <!-- Phones: one page at a time, swiped -->
+      <div class="strip" id="strip" tabindex="0" aria-label="Pages">
+        <div><img data-src="assets/preview/page-01.webp" width="1224" height="1584" alt="Cover: A Lifetime of Arboriculture, Collection of Published Works, David M. Anderson"></div>
+        <div><img data-src="assets/preview/page-02.webp" width="1224" height="1584" alt="Page 2: contents, from the Preface to Pruning"></div>
+        <div><img data-src="assets/preview/page-03.webp" width="1224" height="1584" alt="Page 3: contents, Sales and Recognition"></div>
+        <div><img data-src="assets/preview/page-04.webp" width="1224" height="1584" alt="Page 4: Preface, over a photo of pink dogwood flowers"></div>
+        <div><img data-src="assets/preview/page-05.webp" width="1224" height="1584" alt="Page 5: David’s preface"></div>
+        <div><img data-src="assets/preview/page-06.webp" width="1224" height="1584" alt="Page 6: Anecdotes and Observations of a “Type A” Arborist, over a photo of beetles on leaves"></div>
+        <div><img data-src="assets/preview/page-07.webp" width="1224" height="1584" alt="Page 7: introduction to the section"></div>
+        <div><img data-src="assets/preview/page-08.webp" width="1224" height="1584" alt="Page 8: Career, Life, and Stewartia Seedlings, with a seedling in a Dunkin’ cup and a young tree in a pot"></div>
+        <div><img data-src="assets/preview/page-09.webp" width="1224" height="1584" alt="Page 9: the article continues, with a sign reading Stewartia pseudocamellia, Japanese Stewartia, planted 1940"></div>
+        <div><img data-src="assets/preview/page-10.webp" width="1224" height="1584" alt="Page 10: the end of the article, with photos of a flower and a grown tree"></div>
+        <div><div class="end-page">
+          <h2>That’s the end of the preview</h2>
+          <p>The full book has 82 pages.</p>
+          <button type="button" class="btn" data-close>Back to Your Order</button>
+        </div></div>
+      </div>
+    </div>
+    <div class="reader-bar">
+      <button type="button" class="btn btn-ghost" id="page-back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
+      <button type="button" class="btn" id="page-next">Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </dialog>
+  <script src="js/checkout.js"></script>
+  <script src="js/reader.js"></script>
+</body>
+</html>

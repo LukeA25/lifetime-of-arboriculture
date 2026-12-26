@@ -1,0 +1,46 @@
+/* The book preview that opens from "Look Inside". */
+html:has(.reader[open]) { overflow: hidden; }
+.reader { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: #0b110b; color: var(--ink); }
+.reader[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+.reader::backdrop { background: #0b110b; }
+.reader-top, .reader-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 28px; }
+.reader-top p { margin: 0; font-family: "Montserrat", sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; }
+.reader-bar { justify-content: center; }
+.reader-bar .btn { gap: 8px; min-width: 128px; }
+.reader-bar svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: square; }
+.reader .btn:disabled { opacity: 0.35; cursor: default; }
+.reader-stage { display: grid; place-items: center; min-width: 0; overflow: hidden; }
+.reader-stage > * { grid-area: 1 / 1; }
+
+/* Turning pages. --s counts the sheets already turned. */
+.flip { --h: min(100dvh - 160px, (50vw - 40px) / 0.7727); position: relative; width: calc(var(--h) * 1.5454); height: var(--h); perspective: 2600px; transition: transform 800ms cubic-bezier(0.3, 0.1, 0.2, 1); }
+.flip.is-closed { transform: translateX(-25%); }
+.sheet, .flip > .end-page { position: absolute; top: 0; left: 50%; width: 50%; height: 100%; }
+.sheet { transform-origin: left center; transform-style: preserve-3d; transition: transform 800ms cubic-bezier(0.3, 0.1, 0.2, 1); cursor: pointer; }
+.sheet.is-turned { transform: rotateY(-180deg); }
+.sheet > div { position: absolute; inset: 0; background: #fff; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.side-b { transform: rotateY(180deg); }
+.sheet img { width: 100%; height: 100%; }
+/* A soft shadow where the pages meet the spine */
+.sheet > div::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.05) 5%, transparent 12%); }
+.sheet > .side-b::after { transform: scaleX(-1); }
+.end-page { display: grid; align-content: center; justify-items: center; gap: 14px; padding: 32px; background: #fbfaf6; color: #1f2a1e; text-align: center; }
+.end-page h2, .end-page p { margin: 0; }
+.end-page h2 { font-size: 1.6rem; font-weight: 700; line-height: 1.2; }
+.end-page .btn { margin-top: 10px; background: #1a2a1c; color: #fff; }
+.end-page .btn:hover { background: #2b3d2f; }
+.end-page .btn:focus-visible { outline-color: #1a2a1c; }
+
+.strip { display: none; }
+
+@media (max-width: 860px) {
+  .reader-top { padding: 8px 12px 8px 20px; }
+  .reader-bar { padding: 10px 12px max(12px, env(safe-area-inset-bottom)); gap: 8px; }
+  .reader-bar .btn { flex: 1; min-width: 0; padding: 0 10px; white-space: nowrap; }
+  .flip { display: none; }
+  .reader .strip { display: flex; width: 100%; height: 100%; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior: contain; scrollbar-width: none; }
+  .strip > div { flex: 0 0 100%; display: grid; place-items: center; scroll-snap-align: center; scroll-snap-stop: always; }
+  .strip :is(img, .end-page) { width: min(100vw - 24px, (100dvh - 150px) * 0.7727); height: auto; aspect-ratio: 1224 / 1584; background: #fff; }
+  .strip > div > .end-page { background: #fbfaf6; }
+}
+@media (prefers-reduced-motion: reduce) { .flip, .sheet { transition: none; } }

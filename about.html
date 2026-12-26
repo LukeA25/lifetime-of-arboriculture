@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c120c">
+  <title>About David M. Anderson | A Lifetime of Arboriculture</title>
+  <link rel="preload" href="fonts/files/mont-4.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="fonts/files/new-4.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/bg-shafts.jpg" as="image">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="css/site.css">
+  <style>
+    .part { padding: 112px var(--gutter); }
+    .inner { position: relative; z-index: 1; width: min(1120px, 100%); margin: 0 auto; display: grid; gap: 72px; align-items: center; }
+    .part p { margin: 0 0 1.2em; max-width: 60ch; font-size: 1.15rem; line-height: 1.7; color: var(--muted); }
+    .part p:last-child { margin-bottom: 0; }
+
+    .opening { min-height: 100svh; display: grid; align-items: center; padding-block: 132px 90px; }
+    .opening::before { background: linear-gradient(90deg, rgba(6, 10, 6, 0.84), rgba(6, 10, 6, 0.66) 55%, rgba(6, 10, 6, 0.3)); }
+    .opening .inner { grid-template-columns: minmax(0, 1fr) minmax(0, 350px); }
+    h1 {
+      margin: 0 0 28px;
+      font-weight: 700;
+      font-size: clamp(2.4rem, 5.4vw, 4.4rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+    .opening p { font-size: clamp(1.15rem, 1.6vw, 1.3rem); line-height: 1.6; color: var(--ink); }
+    .opening .print { transform: translateY(46px) rotate(2.5deg); z-index: 1; }
+
+    .work { position: relative; padding-block: 50px 70px; }
+    .work .inner { grid-template-columns: minmax(0, 480px) minmax(0, 1fr); }
+    .work .frame { position: relative; transform: rotate(-1.4deg); }
+    .work .frame > img:first-child { width: 100%; box-shadow: 0 2px 3px rgba(0, 0, 0, 0.4), 0 24px 44px rgba(0, 0, 0, 0.55); }
+    .work .leaf { width: 110px; right: -28px; bottom: -44px; --turn: 30deg; --drift: 20px; }
+
+    .gift { padding-block: 150px 190px; }
+    .gift::before { background: rgba(8, 14, 9, 0.74); }
+    .gift .inner { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); }
+    .gift .stage { justify-self: end; width: min(420px, 100%); }
+    .gift > .leaf { width: 120px; right: 5%; top: 70px; --turn: -40deg; }
+
+    .thanks { position: relative; z-index: 1; margin-top: -90px; padding-block: 0 130px; }
+    .thanks .card { width: min(1000px, 100%); margin: 0 auto; padding: 80px clamp(28px, 7vw, 100px); transform: rotate(-1deg); }
+    .thanks p { max-width: none; color: #fff; font-size: clamp(1.2rem, 1.9vw, 1.5rem); line-height: 1.5; }
+    .thanks .signoff { margin: 16px 0 36px; font-family: "Montserrat", sans-serif; font-weight: 600; }
+    .thanks .inner { gap: 0; }
+    .thanks .leaf:nth-of-type(1) { width: 180px; left: -96px; top: -76px; --turn: -20deg; }
+    .thanks .leaf:nth-of-type(2) { width: 92px; right: 60px; top: -82px; --turn: 40deg; }
+    .thanks .leaf:nth-of-type(3) { width: 210px; right: -84px; bottom: -66px; --turn: 100deg; }
+
+    @media (max-width: 860px) {
+      .part { padding-block: 76px; }
+      .inner { gap: 40px; }
+      .opening { padding-block: 104px 50px; }
+      .opening .print { transform: rotate(2.5deg); }
+      .work { padding-block: 50px 70px; }
+      .work .leaf { width: 84px; right: -10px; bottom: -34px; }
+      .gift { padding-block: 90px 150px; }
+      .gift > .leaf { display: none; }
+      .opening::before { background: rgba(6, 10, 6, 0.7); }
+      .opening .inner, .work .inner, .gift .inner { grid-template-columns: minmax(0, 1fr); }
+      .opening .print { width: min(270px, 76vw); }
+      .gift .stage { justify-self: center; width: min(300px, 80vw); }
+      .thanks { padding-block: 0 90px; }
+      .thanks .card { padding: 60px 24px 66px; }
+      .thanks .leaf:nth-of-type(1) { width: 104px; left: -24px; top: -44px; }
+      .thanks .leaf:nth-of-type(2) { width: 62px; right: 22px; top: -40px; }
+      .thanks .leaf:nth-of-type(3) { width: 112px; right: -24px; bottom: -46px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to Content</a>
+  <nav class="branch" aria-label="On this page">
+    <svg class="stem" viewBox="0 0 28 430" width="28" height="430" aria-hidden="true"><path d="M14 0 C22 40 6 70 13 112 S24 176 14 216 S4 290 13 330 S22 392 14 430"/></svg>
+    <svg class="stem stem-grown" viewBox="0 0 28 430" width="28" height="430" aria-hidden="true"><path d="M14 0 C22 40 6 70 13 112 S24 176 14 216 S4 290 13 330 S22 392 14 430"/></svg>
+    <a href="#legacy"><img src="assets/leaves/leaf-1.webp" alt=""><span>David</span></a>
+    <a href="#work"><img src="assets/leaves/leaf-3.webp" alt=""><span>Career</span></a>
+    <a href="#gift"><img src="assets/leaves/leaf-6.webp" alt=""><span>The gift</span></a>
+    <a href="#thanks"><img src="assets/leaves/leaf-5.webp" alt=""><span>Thanks</span></a>
+  </nav>
+  <header class="top" id="topbar">
+    <a class="home-link" href="index.html"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg><span><span class="long">Back to </span>Home</span></a>
+    <nav aria-label="Main">
+      <a class="nav-about" href="about.html" aria-current="page"><img src="assets/portrait-thumb.jpg" width="96" height="96" alt="">About David</a>
+      <a class="btn" href="checkout.html">Order<span class="nav-wide">&nbsp;the Book</span></a>
+    </nav>
+  </header>
+
+  <main id="main" class="walk">
+    <section class="part scene melt melt-down opening" id="legacy">
+      <img class="scene-photo" src="assets/bg-shafts.jpg" width="1280" height="720" fetchpriority="high" alt="">
+      <div class="inner">
+        <div>
+          <h1>Celebrating David’s Legacy</h1>
+          <p>In March 2026, David Anderson was diagnosed with pancreatic cancer, a diagnosis that has profoundly impacted him and his family. Throughout this difficult journey, the love and support of family, friends, colleagues, and the many people whose lives he has touched have meant more than words can express.</p>
+        </div>
+        <figure class="print"><img src="assets/portrait.jpg" width="480" height="550" alt="David M. Anderson"></figure>
+      </div>
+    </section>
+
+    <section class="part work" id="work">
+      <div class="inner">
+        <div class="frame">
+          <img src="assets/award-tight.jpg" width="992" height="751" loading="lazy" alt="Framed 2026 MNLA President’s Award with a marsh painting and a brass plaque engraved David Anderson">
+          <img class="leaf leaf-drift" src="assets/leaves/leaf-1.webp" width="316" height="232" loading="lazy" alt="">
+        </div>
+        <p>Throughout his career, David has dedicated himself to his work, sharing his knowledge, experience, and perspective through numerous articles published in trade magazines over the years. These writings represent more than professional accomplishments, but they reflect a lifetime of passion, dedication, and contributions to the field of Arboriculture. The Massachusetts Nursery and Landscape Association presented its President’s Award to David at the 2026 annual meeting.</p>
+      </div>
+    </section>
+
+    <section class="part scene melt gift" id="gift">
+      <img class="scene-photo" src="assets/bg-path.jpg" width="1280" height="720" loading="lazy" alt="">
+      <img class="leaf leaf-drift" src="assets/leaves/leaf-3.webp" width="290" height="220" loading="lazy" alt="">
+      <div class="inner">
+        <div>
+          <p>In May 2026, for David’s birthday, his daughter Jaclyn surprised him with a collection of his published articles. What began as a thoughtful birthday gift grew into something much more meaningful: a compilation of his life’s work, carefully assembled into a book that celebrates his professional journey and preserves the legacy he has built over the years.</p>
+          <p>The Anderson family hopes to share this collection with those who have known David, worked alongside him, learned from him, or simply wish to celebrate his life’s work. In doing so, they hope to preserve these writings for years to come. Proceeds from the project, along with additional voluntary contributions, will go toward supporting David throughout his treatment and helping ease the financial challenges that accompany his care.</p>
+        </div>
+        <div class="stage">
+          <div class="perspective">
+            <div class="book">
+              <div class="back face" aria-hidden="true"></div>
+              <div class="pages" aria-hidden="true"></div>
+              <div class="top-pages" aria-hidden="true"></div>
+              <div class="front face"><img src="assets/cover-redtree.png" width="791" height="1024" loading="lazy" alt="Cover of A Lifetime of Arboriculture by David M. Anderson"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="part thanks" id="thanks">
+      <div class="card">
+      <img class="leaf leaf-drift" src="assets/leaves/leaf-3.webp" width="290" height="220" loading="lazy" alt="">
+      <img class="leaf leaf-drift" src="assets/leaves/leaf-7.webp" width="190" height="274" loading="lazy" alt="">
+      <img class="leaf leaf-drift" src="assets/leaves/leaf-1.webp" width="316" height="232" loading="lazy" alt="">
+      <div class="inner">
+        <p>We are deeply grateful for the kindness, encouragement, and generosity shown throughout this journey. Whether through purchasing a copy of the collection, making a contribution, or simply sharing the project with others, every gesture of support is sincerely appreciated.</p>
+        <p class="signoff">Thank you,<br>The Anderson Family</p>
+        <div class="actions">
+          <a class="btn" href="checkout.html">Order the Book</a>
+          <a class="btn btn-ghost" href="checkout.html?books=0">Make a Contribution</a>
+        </div>
+      </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>David M. Anderson, A Lifetime of Arboriculture</span>
+    <ul>
+      <li><a href="mailto:danderson@mayertree.com" translate="no">danderson@mayertree.com</a></li>
+      <li><a href="https://www.linkedin.com/in/david-anderson-8a648436/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+    </ul>
+  </footer>
+  <script src="js/branch.js"></script>
+</body>
+</html>

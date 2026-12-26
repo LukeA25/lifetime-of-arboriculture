@@ -1,0 +1,10 @@
+.env
+.env.*
+.venv/
+__pycache__/
+*.pyc
+
+# Local design review artifacts and source magazine
+/.taste-skill/
+/.impeccable/
+/Dad's Magazine - Updated.pdf
