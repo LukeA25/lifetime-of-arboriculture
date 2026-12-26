@@ -11,10 +11,11 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 import stripe
+import fulfillment
 
 ROOT = Path(__file__).resolve().parent
 PORT = int(os.environ.get("PORT", "8765"))
-BOOK_AMOUNT_CENTS = 4000
+BOOK_AMOUNT_CENTS = 5000
 BOOK_NAME = "A Lifetime of Arboriculture"
 BOOK_DESCRIPTION = "Paperback collection of published works by David M. Anderson"
 CONTRIBUTION_NAME = "Contribution to David's care"
@@ -143,6 +144,8 @@ class Handler(SimpleHTTPRequestHandler):
         super().log_message(format, *args)
 
     def end_headers(self) -> None:
+        self.send_header("X-Frame-Options", "DENY")
+        self.send_header("Referrer-Policy", "same-origin")
         # Make the browser check for edits instead of showing an old copy.
         if not self.path.startswith("/api/"):
             self.send_header("Cache-Control", "no-cache")
@@ -158,7 +161,9 @@ class Handler(SimpleHTTPRequestHandler):
             path = Path(self.translate_path(self.path)).relative_to(ROOT)
         except ValueError:
             return True
-        return any(part.startswith(".") for part in path.parts) or path.suffix.lower() in PRIVATE_SUFFIXES
+        return (any(part.startswith(".") for part in path.parts)
+                or path.suffix.lower() in PRIVATE_SUFFIXES
+                or (ROOT / path).is_dir() and path != Path("."))
 
     def do_HEAD(self) -> None:
         if self._blocked():
@@ -166,9 +171,11 @@ class Handler(SimpleHTTPRequestHandler):
             return
         super().do_HEAD()
 
-    def _json(self, status: int, payload: dict) -> None:
+    def _json(self, status: int, payload: dict, cookie=None) -> None:
         body = json.dumps(payload).encode("utf-8")
         self.send_response(status)
+        if cookie:
+            self.send_header("Set-Cookie", cookie)
         self.send_header("Content-Type", "application/json")
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
@@ -180,6 +187,9 @@ class Handler(SimpleHTTPRequestHandler):
             self.send_error(404, "Not found")
             return
         parsed = urlparse(self.path)
+        if parsed.path in ("/admin", "/admin/"):
+            self.path = "/admin.html"
+            return super().do_GET()
         if parsed.path == "/api/config":
             try:
                 self._json(200, {
@@ -199,7 +209,12 @@ class Handler(SimpleHTTPRequestHandler):
         if self._blocked():
             self.send_error(404, "Not found")
             return
-        if urlparse(self.path).path == "/api/checkout":
+        path = urlparse(self.path).path
+        if path == "/api/stripe/webhook":
+            return fulfillment.handle(self, "webhook")
+        if path.startswith("/api/admin/"):
+            return fulfillment.handle(self, path.split("/")[-1])
+        if path == "/api/checkout":
             self._create_checkout()
             return
         self.send_error(404, "Not found")
@@ -218,7 +233,7 @@ class Handler(SimpleHTTPRequestHandler):
             return
 
         origin = public_origin(self)
-        order = {"books": str(books), "contribution_cents": str(contribution)}
+        order = {"store": "arbor", "books": str(books), "contribution_cents": str(contribution)}
         if note:
             order["note"] = note
         try:
@@ -259,7 +274,9 @@ class Handler(SimpleHTTPRequestHandler):
         except stripe.StripeError:
             self._json(404, {"error": "Checkout session not found."})
             return
-        order = session.metadata.to_dict() if session.metadata else {}
+        details = session.to_dict()
+        fulfillment.record(details)
+        order = details.get("metadata") or {}
         books = int(order.get("books", 0))
         self._json(
             200,

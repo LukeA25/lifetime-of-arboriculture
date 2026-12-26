@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Orders · A Lifetime of Arboriculture</title>
+<link rel="icon" href="/assets/favicon.png">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/css/admin.css">
+<script defer src="/js/admin.js"></script>
+</head>
+<body>
+<main id="login" hidden>
+  <div class="photo"><span>A Lifetime of<br>Arboriculture</span></div>
+  <form id="signin">
+    <small>Family administration</small>
+    <h1>Sign in</h1>
+    <label>Email<input name="email" type="email" autocomplete="username" required></label>
+    <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+    <button>Sign in</button>
+    <p role="alert" id="error"></p>
+    <a href="/">Back to the book</a>
+  </form>
+</main>
+<main id="desk" hidden>
+<header><div class="wrap bar"><strong>A Lifetime of Arboriculture</strong><span>Test mode</span><button class="plain" id="logout">Sign out</button></div></header>
+<div class="wrap">
+<div class="bar heading"><h1>Orders</h1><button id="refresh" class="outline">Refresh</button></div>
+<section id="stats"></section>
+<details class="inventory"><summary id="remaining">Inventory</summary>
+<p>Enter all copies received so far, excluding gifts and offline sales. Paid online orders are deducted automatically. This test counter does not block checkout.</p>
+<label>Total supply <input id="supply" type="number" min="0" max="1000000"></label>
+<button id="stock">Save inventory</button></details>
+<details id="setup"><summary>Finish setup</summary><div id="settings"></div></details>
+<div class="bar tools"><select aria-label="Order status" id="filter"></select><input id="search" type="search" placeholder="Search name, town, email or order" aria-label="Search orders"></div>
+<div class="sheet">
+<div class="bar line"><label><input type="checkbox" id="all"> Select all</label><span id="count"></span></div>
+<div id="rows"></div>
+</div>
+<div id="controls" hidden>
+<div class="bar actions"><strong id="selected"></strong>
+<button class="outline" id="manual">Mark hand-delivered</button>
+<button id="quote">Review postage</button>
+<button id="check">Check purchases</button>
+<button id="pdf">Download Letter PDF</button>
+<button class="outline" id="sent">Mark mailed</button></div>
+</div>
+<p id="msg" role="status"></p>
+</div>
+</main>
+<dialog id="review"><h2 id="title"></h2><div id="details"></div><div class="bar"><button class="outline" id="cancel">Cancel</button><button id="confirm">Confirm</button></div></dialog>
+</body></html>

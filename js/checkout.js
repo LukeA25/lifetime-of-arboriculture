@@ -1,6 +1,6 @@
 const $ = (id) => document.getElementById(id);
 const HELP = "Email danderson@mayertree.com and we’ll help.";
-const BOOK_CENTS = 4000;
+const BOOK_CENTS = 5000;
 const MAX_BOOKS = 20;
 const MAX_GIVE_CENTS = 1000000;
 
