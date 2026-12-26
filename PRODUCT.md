@@ -16,7 +16,7 @@ People who know David M. Anderson through arboriculture, nursery, and landscape 
 
 ## Product Purpose
 
-Sell *A Lifetime of Arboriculture: Collection of Published Works* by David M. Anderson. Success is a clear landing page that presents the book, the award, and the contents, with a later Stripe checkout for the book. Shipping is included in the price.
+Sell *A Lifetime of Arboriculture: Collection of Published Works* by David M. Anderson. Success is a clear landing page that presents the book, the award, and the contents, with a Stripe test checkout for the book. Shipping is included in the price.
 
 ## Positioning
 
@@ -24,11 +24,11 @@ A collected volume of David M. Anderson’s previously published arboriculture a
 
 ## Operating Context
 
-Cover landing page is the chosen design. Checkout is a separate page. `checkout.html` takes 0 to 20 paperbacks at $50 each, an optional contribution from $1 to $10,000, or both. "Make a Contribution" links to `checkout.html?books=0`, which starts at 0 books with $25 selected. The family does not want a separate contribution page. Buyers may add an optional note for David of up to 500 characters, then pay in an embedded Stripe form in test mode. Orders with a book collect a US shipping address. The $50 price is flat, and shipping is not charged. Fulfillment comes later.
+Cover landing page is the chosen design. Checkout is a separate page. `checkout.html` takes 0 to 20 paperbacks at $50 each, an optional contribution from $1 to $10,000, or both. "Make a Contribution" links to `checkout.html?books=0`, which starts at 0 books with $25 selected. The family does not want a separate contribution page. Buyers may add an optional note for David of up to 500 characters, then pay in an embedded Stripe form in test mode. Orders with a book collect a US shipping address. The $50 price is flat, and shipping is not charged. The local dashboard supports test fulfillment.
 
 ## Capabilities and Constraints
 
-- Landing page is live as a draft. About page is `about.html`. Checkout is `checkout.html` with Stripe embedded in the page, using test keys from `.env`.
+- The pre-sales build includes the landing page and About page. About page is `about.html`. Checkout is `checkout.html` with Stripe embedded in the page, using test keys from `.env`.
 - Shipping address is collected at checkout. Shipping is included in the $50 price and is not charged separately.
 - Books and contributions are separate Stripe line items. Books use the Books tax code and contributions use Nontaxable. `server.py` turns on Stripe Tax by itself once the Stripe account has a business address and a tax registration.
 - The contents section uses no photos. Its titles and page numbers come from the final PDF, `Dad's Magazine - Updated.pdf`. The older `assets/contents-1.png` and `assets/contents-2.png` have different Sales page numbers.

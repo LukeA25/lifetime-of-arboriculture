@@ -4,7 +4,7 @@ This local build uses test Stripe payments and test USPS labels only. Keep the w
 
 ## Local setup
 
-The current machine has a configured login. The email and salted scrypt hash live in the ignored .env file. Keep that file and .orders/ out of source control. To change the login, run `.venv/bin/python configure_admin.py` and restart the server.
+Configure one local login per installation. The email and salted scrypt hash live in the ignored .env file. Keep that file and .orders/ out of source control. To change the login, run `.venv/bin/python configure_admin.py` and restart the server.
 
 On a fresh machine, create a Python virtual environment named .venv and install dependencies with `.venv/bin/python -m pip install -r requirements.txt`. Set STRIPE_PK and STRIPE_SK to test keys in .env, then configure the login.
 
@@ -32,7 +32,7 @@ After confirming USPS eligibility for the finished book and enclosures, change M
 
 ## Packing
 
-Open an order to check its address, customer note and quantity. Select paid orders and mark them hand-delivered, or review postage and confirm the test labels. The PDF has two rotated labels per US Letter sheet. Print single-sided at actual size. Reopen saved labels under Labels to print or Mailed. Mark mailed after handing packages to USPS.
+Open an order to check its address, customer note and quantity. Select paid orders and mark them hand-delivered, or review postage and confirm the test labels. The PDF has two rotated labels per US Letter sheet. Print single-sided at actual size. Download saved labels under Labels to print or Mailed. Mark mailed after handing packages to USPS.
 
 For interrupted purchases, refresh and check the Check purchases filter. This retrieves the original shipment without purchasing again. If the carrier has no label, reconcile it in EasyPost before making any changes. Successfully saved labels remain available separately.
 

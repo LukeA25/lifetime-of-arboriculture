@@ -20,3 +20,10 @@ __pycache__/
 /Dad's Magazine - Updated.pdf
 /Dad's Website Intro.docx
 /.orders/
+
+# Generated public site and tooling
+/dist/
+.wrangler/
+.ruff_cache/
+node_modules/
+*.pdf

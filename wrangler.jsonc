@@ -1,0 +1,9 @@
+{
+  "name": "lifetime-of-arboriculture",
+  "compatibility_date": "2026-01-01",
+  "assets": { "directory": "./dist" },
+  "routes": [
+    { "pattern": "lifetimeofarboriculture.com", "custom_domain": true },
+    { "pattern": "www.lifetimeofarboriculture.com", "custom_domain": true }
+  ]
+}
